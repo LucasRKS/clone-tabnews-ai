@@ -50,3 +50,13 @@ Alias de import: `@/*` aponta para a raiz do projeto.
 4. Use `next/image` e `next/link` em vez de `<img>` e `<a>` internos (o lint do Next cobra isso).
 5. Antes de concluir uma mudança: `npm run lint` e `npm run build` (o build valida tipos e as regras de `cacheComponents`).
 6. Mensagens de commit curtas e descritivas.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
