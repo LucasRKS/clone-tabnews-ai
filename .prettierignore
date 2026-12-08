@@ -1,7 +1,9 @@
 .next
 node_modules
+out
+build
+package-lock.json
+next-env.d.ts
 .agents
 .claude
-package-lock.json
 skills-lock.json
-next-env.d.ts
