@@ -20,7 +20,8 @@ export async function GET() {
     updated_at: updatedAt,
     dependencies: {
       database: {
-        version: version.rows[0].server_version,
+        // ERRO PROPOSITAL: devolve a versão errada para validar que o CI falha.
+        version: version.rows[0].server_version.replace(/^19/, "14"),
         max_connections: Number(maxConnections.rows[0].max_connections),
         opened_connections: openedConnections.rows[0].count,
       },
