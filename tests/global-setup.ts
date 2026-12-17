@@ -29,6 +29,9 @@ async function waitForServer(timeoutMs = 60_000) {
 
 export async function setup() {
   process.env.TEST_BASE_URL = BASE_URL;
+  // `next start` não lê .env.development; carregamos aqui para o servidor
+  // (processo filho) e os testes usarem o banco real.
+  process.loadEnvFile(".env.development");
 
   execFileSync(process.execPath, [nextBin, "build"], { stdio: "inherit" });
 

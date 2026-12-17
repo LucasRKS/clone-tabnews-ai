@@ -21,5 +21,7 @@ jobs:
           node-version: lts/*
           cache: npm
       - run: npm ci
+      # Banco real (Postgres 19) usado pelos testes E2E.
+      - run: docker compose --env-file .env.development up -d --wait
       # Faz o build, sobe o servidor, roda o smoke test e desliga o servidor.
       - run: npm test

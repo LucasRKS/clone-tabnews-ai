@@ -17,6 +17,8 @@ npm run build    # build de produção
 npm run start    # serve o build
 npm run lint     # eslint
 npx tsc --noEmit # checagem de tipos
+docker compose --env-file .env.development up -d --wait  # Postgres local (porta 5433)
+npm test         # testes E2E (precisa do Postgres no ar)
 ```
 
 Use `npm` como gerenciador de pacotes salvo orientação contrária.
@@ -27,6 +29,11 @@ Use `npm` como gerenciador de pacotes salvo orientação contrária.
 app/layout.tsx    # RootLayout, fontes, metadata
 app/page.tsx      # Home
 app/globals.css   # Tailwind + variáveis de tema (light/dark)
+app/api/          # Rotas HTTP (route.ts), versionadas: /api/v1/...
+lib/database.ts   # query() — conexão com o Postgres via DATABASE_URL
+tests/            # Testes E2E (vitest); global-setup faz build e sobe o servidor
+compose.yaml      # Postgres 19.0 local
+.env.development  # Credenciais do banco local (versionado; .env, .env.prod e .env.qa não sobem)
 public/           # Arquivos estáticos
 next.config.ts    # cacheComponents, partialPrefetching, regra turbopack p/ CSS
 ```
@@ -50,6 +57,7 @@ Alias de import: `@/*` aponta para a raiz do projeto.
 4. Use `next/image` e `next/link` em vez de `<img>` e `<a>` internos (o lint do Next cobra isso).
 5. Antes de concluir uma mudança: `npm run lint` e `npm run build` (o build valida tipos e as regras de `cacheComponents`).
 6. Mensagens de commit curtas e descritivas.
+7. **Toda rota (`app/**/route.ts`) precisa de um teste E2E** em `tests/`, espelhando o caminho da rota (ex.: `/api/v1/status` → `tests/api/v1/status/get.test.ts`). O teste acessa o servidor de verdade (build + `next start`, subido pelo `tests/global-setup.ts`) via `fetch(process.env.TEST_BASE_URL)` e o banco Postgres real. Sem mocks de HTTP nem de banco. Uma rota sem teste E2E não está pronta.
 
 <!-- BEGIN:nextjs-agent-rules -->
 
