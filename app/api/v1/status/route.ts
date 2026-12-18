@@ -10,10 +10,9 @@ export async function GET() {
   const [version, maxConnections, openedConnections] = await Promise.all([
     query<{ server_version: string }>("SHOW server_version;"),
     query<{ max_connections: string }>("SHOW max_connections;"),
-    query<{ count: number }>({
-      text: "SELECT count(*)::int AS count FROM pg_stat_activity WHERE datname = $1;",
-      values: [process.env.POSTGRES_DB],
-    }),
+    query<{ count: number }>(
+      "SELECT count(*)::int AS count FROM pg_stat_activity WHERE datname = current_database();",
+    ),
   ]);
 
   return Response.json({
