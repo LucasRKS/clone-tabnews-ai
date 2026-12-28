@@ -58,6 +58,7 @@ Alias de import: `@/*` aponta para a raiz do projeto.
 5. Antes de concluir uma mudança: `npm run lint` e `npm run build` (o build valida tipos e as regras de `cacheComponents`).
 6. Mensagens de commit curtas e descritivas.
 7. **Toda rota (`app/**/route.ts`) precisa de um teste E2E** em `tests/`, espelhando o caminho da rota (ex.: `/api/v1/status` → `tests/api/v1/status/get.test.ts`). O teste acessa o servidor de verdade (build + `next start`, subido pelo `tests/global-setup.ts`) via `fetch(process.env.TEST_BASE_URL)` e o banco Postgres real. Sem mocks de HTTP nem de banco. Uma rota sem teste E2E não está pronta.
+8. **Siga o GitHub Flow.** Nunca commite direto na `main`. Antes de começar qualquer trabalho, atualize a `main` (`git checkout main && git pull origin main`) e crie a branch a partir dela. Abra um PR para a `main` e faça o merge por ele. **Após o merge, apague a branch** (remota e local) e volte para a `main` atualizada.
 
 <!-- BEGIN:nextjs-agent-rules -->
 
