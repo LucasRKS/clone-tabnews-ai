@@ -18,7 +18,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
-          node-version: lts/*
+          node-version-file: package.json
           cache: npm
       - run: npm ci
       # Banco real (Postgres 19) usado pelos testes E2E.
